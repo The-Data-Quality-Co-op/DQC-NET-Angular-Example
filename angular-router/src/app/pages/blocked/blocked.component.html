@@ -1,0 +1,26 @@
+<div class="blocked">
+  <div class="headline">Access Blocked</div>
+  <p>This participant was stopped for low device score.</p>
+
+  <div class="metrics">
+    <div class="metric">
+      <div class="label">deviceScore</div>
+      <div class="value">{{ deviceScore ?? '—' }}</div>
+    </div>
+    <div class="metric">
+      <div class="label">deviceFailures</div>
+      <div class="value">
+        <ng-container *ngIf="deviceFailures.length; else none">
+          {{ deviceFailures.join(', ') }}
+        </ng-container>
+        <ng-template #none>—</ng-template>
+      </div>
+    </div>
+  </div>
+
+  <div class="raw" *ngIf="rawBody">
+    <div class="label">Raw DQC response (debug)</div>
+    <pre>{{ rawBody }}</pre>
+  </div>
+</div>
+

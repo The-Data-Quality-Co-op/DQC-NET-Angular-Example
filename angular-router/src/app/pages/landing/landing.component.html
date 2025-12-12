@@ -1,0 +1,15 @@
+<div class="landing">
+  <div class="headline">Router Demo</div>
+  <div class="status">{{ status }}</div>
+  <div class="metrics">
+    <div class="metric">
+      <div class="label">requestId</div>
+      <div class="value mono">{{ requestId ?? '—' }}</div>
+    </div>
+    <div class="metric">
+      <div class="label">requestId fetch (ms)</div>
+      <div class="value">{{ requestIdFetchMs ?? '—' }}</div>
+    </div>
+  </div>
+</div>
+

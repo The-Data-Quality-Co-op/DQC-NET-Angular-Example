@@ -1,0 +1,35 @@
+# Node / Angular
+node_modules/
+.angular/
+dist/
+tmp/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Editor/OS
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# Environment
+.env
+
+# Angular cache/build
+.angular/cache/
+
+# Dotnet
+bin/
+obj/
+*.user
+*.suo
+*.userprefs
+*.csproj.user
+
+# Coverage
+coverage/
+

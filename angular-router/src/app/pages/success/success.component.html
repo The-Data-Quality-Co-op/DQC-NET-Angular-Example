@@ -1,0 +1,41 @@
+<div class="success">
+  <div class="badge">Qualified ✅</div>
+  <div class="headline">Welcome!</div>
+  <p class="subhead">Your device passed device quality checks. Proceed below.</p>
+
+  <div class="metrics">
+    <div class="metric">
+      <div class="label">deviceScore</div>
+      <div class="value">{{ deviceScore ?? '—' }}</div>
+    </div>
+    <div class="metric">
+      <div class="label">deviceFailures</div>
+      <div class="value">
+        <ng-container *ngIf="deviceFailures.length; else none">
+          {{ deviceFailures.join(', ') }}
+        </ng-container>
+        <ng-template #none>—</ng-template>
+      </div>
+    </div>
+  </div>
+
+  <div class="survey-card">
+    <div class="survey-title">Sample Survey Question</div>
+    <div class="survey-body">
+      How satisfied are you with your recent experience?
+    </div>
+    <div class="choices">
+      <button type="button">Very satisfied</button>
+      <button type="button">Satisfied</button>
+      <button type="button">Neutral</button>
+      <button type="button">Dissatisfied</button>
+      <button type="button">Very dissatisfied</button>
+    </div>
+  </div>
+
+  <div class="raw" *ngIf="rawBody">
+    <div class="label">Raw DQC response (debug)</div>
+    <pre>{{ rawBody }}</pre>
+  </div>
+</div>
+
