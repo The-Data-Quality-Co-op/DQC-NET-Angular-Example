@@ -29,6 +29,16 @@ npm start
 ```
 `ng serve` is wired with `proxy.conf.json`, so `/api/*` calls go to `http://localhost:5297`.
 
+## Run frontend (Angular 6)
+```
+cd angularv6-router
+npm install
+npm start
+```
+Notes:
+- The Angular 6 sample loads the toolbox via a **classic script**: `GET /api/toolbox-legacy.js` which exposes `window.DQCToolBox` (no ESM import in the app).
+- If you run on Node 17+ (including Node 20+), Angular CLI 6 / Webpack 4 requires `NODE_OPTIONS=--openssl-legacy-provider`. The sample’s `npm start/build/test` scripts set this automatically (via `angularv6-router/scripts/run-ng.js`).
+
 ## Flow
 1) Landing page displays "Router Demo".
 2) It loads the DQC toolbox via `/api/toolbox`, requests a `requestId` for survey `ROUTER_DEMO`.

@@ -50,6 +50,43 @@ app.MapGet("/api/toolbox", async (IHttpClientFactory httpClientFactory) =>
     return Results.Text(script, contentType);
 });
 
+app.MapGet("/api/toolbox-legacy.js", async (IHttpClientFactory httpClientFactory) =>
+{
+    var apiKey = DqcHelpers.GetDqcApiKey();
+    if (string.IsNullOrWhiteSpace(apiKey))
+    {
+        return Results.Problem("DQC_API_KEY not configured", statusCode: 500);
+    }
+
+    var toolboxUrl = $"https://api.dqco-op.com/tools/toolbox/{apiKey}";
+    var client = httpClientFactory.CreateClient();
+    var response = await client.GetAsync(toolboxUrl);
+
+    if (!response.IsSuccessStatusCode)
+    {
+        return Results.Problem(
+            $"Failed to fetch DQC toolbox (status {(int)response.StatusCode}).",
+            statusCode: (int)response.StatusCode
+        );
+    }
+
+    var script = await response.Content.ReadAsStringAsync();
+
+    // Convert ESM export into a classic global script for Angular 6-era apps.
+    // The toolbox we receive ends with: export{DQCToolBox};
+    // That statement is invalid in a classic script, so we strip it and assign to window.
+    script = System.Text.RegularExpressions.Regex.Replace(
+        script,
+        @"\s*export\s*\{\s*DQCToolBox\s*\}\s*;?\s*$",
+        "",
+        System.Text.RegularExpressions.RegexOptions.CultureInvariant
+    );
+
+    script += "\n;try{window.DQCToolBox=DQCToolBox;}catch(e){}\n";
+
+    return Results.Text(script, "application/javascript");
+});
+
 app.MapPost("/api/route", async (RouteRequest payload, IHttpClientFactory httpClientFactory, HttpContext ctx) =>
 {
     var apiKey = DqcHelpers.GetDqcApiKey();
