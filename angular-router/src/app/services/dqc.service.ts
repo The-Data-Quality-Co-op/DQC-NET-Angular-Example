@@ -12,12 +12,16 @@ export type RouteDecision =
       action: 'success';
       deviceScore?: number;
       deviceFailures?: string[];
+      dataTrustScore?: number;
+      persona?: string;
       rawBody?: string;
     }
   | {
       action: 'blocked';
       deviceScore?: number;
       deviceFailures?: string[];
+      dataTrustScore?: number;
+      persona?: string;
       rawBody?: string;
     };
 

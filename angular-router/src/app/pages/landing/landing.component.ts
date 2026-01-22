@@ -53,11 +53,23 @@ export class LandingComponent implements OnInit {
       this.rawBody = decision.rawBody;
 
       if (decision.action === 'success') {
-        this.handleSuccess(decision.deviceScore, decision.deviceFailures, decision.rawBody);
+        this.handleSuccess(
+          decision.deviceScore,
+          decision.deviceFailures,
+          decision.dataTrustScore,
+          decision.persona,
+          decision.rawBody
+        );
         return;
       }
 
-      this.handleBlocked(decision.deviceScore, decision.deviceFailures, decision.rawBody);
+      this.handleBlocked(
+        decision.deviceScore,
+        decision.deviceFailures,
+        decision.dataTrustScore,
+        decision.persona,
+        decision.rawBody
+      );
     } catch (error) {
       console.error('Router flow failed', error);
       this.handleBlocked();
@@ -67,12 +79,16 @@ export class LandingComponent implements OnInit {
   private handleBlocked(
     deviceScore?: number | null,
     deviceFailures?: string[],
+    dataTrustScore?: number | null,
+    persona?: string | null,
     rawBody?: string
   ) {
     this.status = 'Blocked';
     const meta = {
       deviceScore: deviceScore ?? null,
       deviceFailures: deviceFailures ?? [],
+      dataTrustScore: dataTrustScore ?? null,
+      persona: persona ?? null,
       rawBody: rawBody ?? null,
     };
 
@@ -90,11 +106,15 @@ export class LandingComponent implements OnInit {
   private handleSuccess(
     deviceScore?: number | null,
     deviceFailures?: string[],
+    dataTrustScore?: number | null,
+    persona?: string | null,
     rawBody?: string
   ) {
     const meta = {
       deviceScore: deviceScore ?? null,
       deviceFailures: deviceFailures ?? [],
+      dataTrustScore: dataTrustScore ?? null,
+      persona: persona ?? null,
       rawBody: rawBody ?? null,
     };
 

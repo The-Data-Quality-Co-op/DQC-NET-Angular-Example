@@ -44,13 +44,21 @@ export class LandingComponent implements OnInit {
       this.rawBody = decision && decision.rawBody;
 
       if (decision && decision.action === 'success') {
-        this.handleSuccess(decision.deviceScore, decision.deviceFailures, decision.rawBody);
+        this.handleSuccess(
+          decision.deviceScore,
+          decision.deviceFailures,
+          decision.dataTrustScore,
+          decision.persona,
+          decision.rawBody
+        );
         return;
       }
 
       this.handleBlocked(
         decision ? decision.deviceScore : null,
         decision ? decision.deviceFailures : [],
+        decision ? decision.dataTrustScore : null,
+        decision ? decision.persona : null,
         decision ? decision.rawBody : null
       );
     } catch (error) {
@@ -60,12 +68,20 @@ export class LandingComponent implements OnInit {
     }
   }
 
-  private handleBlocked(deviceScore?: number | null, deviceFailures?: string[], rawBody?: string) {
+  private handleBlocked(
+    deviceScore?: number | null,
+    deviceFailures?: string[],
+    dataTrustScore?: number | null,
+    persona?: string | null,
+    rawBody?: string
+  ) {
     this.status = 'Blocked';
 
     const meta = {
       deviceScore: deviceScore != null ? deviceScore : null,
       deviceFailures: deviceFailures || [],
+      dataTrustScore: dataTrustScore != null ? dataTrustScore : null,
+      persona: persona != null ? persona : null,
       rawBody: rawBody != null ? rawBody : null
     };
 
@@ -79,10 +95,18 @@ export class LandingComponent implements OnInit {
     this.router.navigate(['/blocked']);
   }
 
-  private handleSuccess(deviceScore?: number | null, deviceFailures?: string[], rawBody?: string) {
+  private handleSuccess(
+    deviceScore?: number | null,
+    deviceFailures?: string[],
+    dataTrustScore?: number | null,
+    persona?: string | null,
+    rawBody?: string
+  ) {
     const meta = {
       deviceScore: deviceScore != null ? deviceScore : null,
       deviceFailures: deviceFailures || [],
+      dataTrustScore: dataTrustScore != null ? dataTrustScore : null,
+      persona: persona != null ? persona : null,
       rawBody: rawBody != null ? rawBody : null
     };
 

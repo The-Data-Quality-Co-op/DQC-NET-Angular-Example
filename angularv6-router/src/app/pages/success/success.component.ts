@@ -8,6 +8,8 @@ import { Component, OnInit } from '@angular/core';
 export class SuccessComponent implements OnInit {
   deviceScore: number | null = null;
   deviceFailures: string[] = [];
+  dataTrustScore: number | null = null;
+  persona: string | null = null;
   rawBody: string | null = null;
 
   ngOnInit() {
@@ -15,6 +17,8 @@ export class SuccessComponent implements OnInit {
 
     let score = state && state.deviceScore != null ? state.deviceScore : null;
     let failures = state && state.deviceFailures ? state.deviceFailures : [];
+    let trust = state && state.dataTrustScore != null ? state.dataTrustScore : null;
+    let persona = state && state.persona != null ? state.persona : null;
     let raw = state && state.rawBody != null ? state.rawBody : null;
 
     if ((score === null && (!failures || failures.length === 0)) || raw === null) {
@@ -24,6 +28,8 @@ export class SuccessComponent implements OnInit {
           const parsed = JSON.parse(cached);
           score = parsed.deviceScore != null ? parsed.deviceScore : null;
           failures = parsed.deviceFailures || [];
+          trust = parsed.dataTrustScore != null ? parsed.dataTrustScore : null;
+          persona = parsed.persona != null ? parsed.persona : null;
           raw = parsed.rawBody != null ? parsed.rawBody : null;
         }
       } catch {
@@ -33,6 +39,8 @@ export class SuccessComponent implements OnInit {
 
     this.deviceScore = score;
     this.deviceFailures = failures || [];
+    this.dataTrustScore = trust;
+    this.persona = persona;
     this.rawBody = raw != null ? raw : null;
   }
 }

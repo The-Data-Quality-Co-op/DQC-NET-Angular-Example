@@ -131,16 +131,18 @@ app.MapPost("/api/route", async (RouteRequest payload, IHttpClientFactory httpCl
     logger.LogInformation("DQC API success for {RequestId}. Body: {Body}", payload.RequestId, DqcHelpers.Truncate(rawJson, 4000));
     Console.WriteLine($"[DQC] {DateTime.UtcNow:o} RequestId={payload.RequestId} Body={DqcHelpers.Truncate(rawJson, 4000)}");
 
-var data = System.Text.Json.JsonSerializer.Deserialize<DqcPayload>(rawJson);
+    var data = System.Text.Json.JsonSerializer.Deserialize<DqcPayload>(rawJson);
     var deviceScore = data?.DeviceScore ?? 0;
     var deviceFailures = data?.DeviceFailures ?? Array.Empty<string>();
+    var dataTrustScore = data?.DataTrustScore;
+    var persona = data?.Persona;
 
     if (deviceScore > 10)
     {
-        return Results.Ok(new RouteDecision("success", deviceScore, deviceFailures, rawJson));
+        return Results.Ok(new RouteDecision("success", deviceScore, deviceFailures, dataTrustScore, persona, rawJson));
     }
 
-    return Results.Ok(new RouteDecision("blocked", deviceScore, deviceFailures, rawJson));
+    return Results.Ok(new RouteDecision("blocked", deviceScore, deviceFailures, dataTrustScore, persona, rawJson));
 });
 
 app.Run();
@@ -153,12 +155,20 @@ record RouteDecision(
     [property: JsonPropertyName("action")] string Action,
     [property: JsonPropertyName("deviceScore")] double? DeviceScore = null,
     [property: JsonPropertyName("deviceFailures")] string[]? DeviceFailures = null,
+    [property: JsonPropertyName("dataTrustScore")] double? DataTrustScore = null,
+    [property: JsonPropertyName("persona")] string? Persona = null,
     [property: JsonPropertyName("rawBody")] string? RawBody = null);
 
 sealed class DqcPayload
 {
     [JsonPropertyName("deviceScore")]
     public double? DeviceScore { get; set; }
+
+    [JsonPropertyName("dataTrustScore")]
+    public double? DataTrustScore { get; set; }
+
+    [JsonPropertyName("persona")]
+    public string? Persona { get; set; }
 
     [JsonPropertyName("deviceFailures")]
     public string[]? DeviceFailures { get; set; }

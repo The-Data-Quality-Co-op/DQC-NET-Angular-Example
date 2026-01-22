@@ -18,6 +18,11 @@
     </div>
   </div>
 
+  <app-dqc-trust
+    [dataTrustScore]="dataTrustScore"
+    [persona]="persona"
+  ></app-dqc-trust>
+
   <div class="raw" *ngIf="rawBody">
     <div class="label">Raw DQC response (debug)</div>
     <pre>{{ rawBody }}</pre>
